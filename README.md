@@ -1,28 +1,30 @@
-<h1 align="center" id="title">Basic Kernel in C</h1>
+# Basic Kernel
 
-<p align="center"><img src="https://socialify.git.ci/Dhanush-K-Gowda/Basic-Kernel/image?description=1&amp;font=Source%20Code%20Pro&amp;language=1&amp;name=1&amp;owner=1&amp;pattern=Charlie%20Brown&amp;theme=Auto" alt="project-image"></p>
+A minimal 32-bit x86 Multiboot kernel written in NASM assembly and C, runnable in QEMU.
 
+![Kernel running in QEMU](demo.png)
 
-<h2>🖼️ Project Screenshot:</h2>
+## How it works
 
-<img src="https://github.com/Dhanush-K-Gowda/Basic-Kernel/blob/main/demo.png" alt="project-screenshot">
+- `kernel.asm` — declares the 32-bit Multiboot header (`0x1BADB002`), disables interrupts, sets up an 8 KB stack, and calls `kmain`.
+- `kernel.c` — clears the 80×25 VGA text buffer at `0xb8000` and writes a string in green on black.
+- `link.ld` — links the kernel as `elf32-i386` with `.text` starting at `0x100000`.
+- `basic bootloader/` — standalone x86 bootloader experiment.
 
-<h2>🛠️ Build and run:</h2>
+## Build and run
 
-<p>1. Run in emulator</p>
+Prerequisites: `nasm`, 32-bit `gcc` multilib, `ld`, and `qemu-system-i386`.
 
-```
-qemu-system-i386 -kernel kernel
-```
-
-<p>2. Build</p>
-
-```
-nasm -f elf32 kernel.asm -o kasm.o
-gcc -m32 -c kernel.c -o kc.o
-ld -m elf_i386 -T link.ld -o kernel kasm.o kc.o
+```sh
+make        # assemble, compile, and link kernel
+make run    # boot kernel in QEMU
+make clean  # remove build artifacts
 ```
 
-<h2>✍️ Acknowledgement</h2>
+## Acknowledgement
 
-[Thanks to this blogpost](https://arjunsreedharan.org/post/82710718100/kernels-101-lets-write-a-kernel)
+Based on Arjun Sreedharan's [Kernels 101 – Let's write a Kernel](https://arjunsreedharan.org/post/82710718100/kernels-101-lets-write-a-kernel).
+
+## License
+
+[MIT](LICENSE)
